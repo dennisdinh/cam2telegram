@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+
+# Pyrogram session
+*.session
+*.session-journal
+
+# Recordings & logs
+recordings/
+*.log
+
+# Config với dữ liệu nhạy cảm
+config.yaml
+config.yaml.backup
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,75 @@
+# ============================================================
+# Camera to Telegram - Cấu hình
+# ============================================================
+
+telegram:
+  # Lấy api_id và api_hash từ https://my.telegram.org
+  api_id: "YOUR_API_ID"
+  api_hash: "YOUR_API_HASH"
+  # Số điện thoại Telegram (để đăng nhập tự động, tránh nhập tay)
+  phone_number: "+84xxxxxxxxx"
+  # ID của channel/group Telegram để lưu video
+  # Cách lấy: forward tin nhắn từ channel sang @userinfobot
+  # Hoặc dùng @RawDataBot
+  chat_id: -100xxxxxxxxxx
+
+# Danh sách camera
+cameras:
+  - name: "Imou - Phòng khách"
+    type: imou
+    # RTSP URL chính (độ phân giải cao)
+    rtsp_url: "rtsp://admin:password@192.168.1.100:554/cam/realmonitor?channel=1&subtype=0"
+    # RTSP URL phụ (độ phân giải thấp, dùng cho motion detection)
+    rtsp_url_sub: "rtsp://admin:password@192.168.1.100:554/cam/realmonitor?channel=1&subtype=1"
+
+  # Camera đa ống kính - thêm mỗi ống kính như 1 camera riêng
+  # - name: "Imou - Phòng khách - Lens 2"
+  #   type: imou
+  #   rtsp_url: "rtsp://admin:password@192.168.1.100:554/cam/realmonitor?channel=2&subtype=0"
+  #   rtsp_url_sub: "rtsp://admin:password@192.168.1.100:554/cam/realmonitor?channel=2&subtype=1"
+
+  # - name: "Yoosee - Cửa trước"
+  #   type: yoosee
+  #   # Bật RTSP trong app Yoosee, đặt mật khẩu RTSP
+  #   rtsp_url: "rtsp://admin:password@192.168.1.101:554/onvif1"
+  #   rtsp_url_sub: "rtsp://admin:password@192.168.1.101:554/onvif2"
+
+# Cấu hình ghi hình
+recording:
+  # Thời lượng mỗi clip (giây) - 30s tối ưu cho upload nhanh
+  clip_duration: 30
+  # Khoảng cách giữa các snapshot (giây)
+  snapshot_interval: 300
+  # Bật/tắt phát hiện chuyển động
+  motion_detection: true
+  # Độ nhạy phát hiện chuyển động (1-100, càng thấp càng nhạy)
+  motion_sensitivity: 25
+  # Bật/tắt ghi hình liên tục
+  schedule_recording: true
+  # Lịch hoạt động ghi hình (format HH:MM)
+  # Ví dụ: 00:00 -> 23:59 = ghi hình cả ngày
+  # Ví dụ: 18:00 -> 08:00 = ghi hình từ 18h tối đến 8h sáng
+  # Để trống hoặc xóa để ghi hình 24/7
+  recording_schedule_start: ""
+  recording_schedule_end: ""
+  # Thời gian chờ trước khi ghi clip mới sau motion (giây)
+  motion_cooldown: 30
+  # Lịch hoạt động motion detection (format HH:MM)
+  # Ví dụ: 18:00 -> 08:00 = hoạt động từ 18h tối đến 8h sáng
+  # Để trống hoặc xóa để motion chạy 24/7
+  motion_schedule_start: "18:00"
+  motion_schedule_end: "08:00"
+
+# Cấu hình lưu trữ tạm
+storage:
+  # Thư mục lưu file tạm
+  temp_dir: "./recordings"
+  # Tự động xóa file sau khi upload thành công
+  auto_cleanup: true
+  # Giới hạn dung lượng thư mục tạm (MB)
+  max_local_size_mb: 500
+
+# Cấu hình logging
+logging:
+  level: "INFO"
+  file: "./cam2telegram.log"
